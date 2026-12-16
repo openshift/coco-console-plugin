@@ -1,7 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "prConcurrentLimit": 25,
   "groupSingleUpdates": true,
   "packageRules": [
+    {
+      "description": "Catch-all group for remaining npm minor and patch updates",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "nodejs non-major dependencies"
+    },
     {
       "description": "Group all linter and formatter updates",
       "groupName": "linters and formatters",
@@ -36,17 +43,13 @@
     {
       "description": "Group type definition updates",
       "groupName": "type definitions",
-      "matchPackageNames": ["@types/{/,}**"]
+      "matchPackageNames": ["@types/{/,}**"],
+      "automerge": true
     },
     {
       "description": "Group test tooling updates",
       "groupName": "testing-library",
       "matchPackageNames": ["@testing-library/{/,}**"]
-    },
-    {
-      "description": "Group GitHub Actions workflow updates",
-      "groupName": "github actions",
-      "matchManagers": ["github-actions"]
     },
     {
       "description": "Group container base image updates (Dockerfile and Helm values)",
