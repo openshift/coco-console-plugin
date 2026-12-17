@@ -14,7 +14,7 @@ RUN LOCAL_YARN="node $(awk '/yarnPath:/{print $2}' .yarnrc.yml)" && \
     $LOCAL_YARN build
 
 # RHEL 9 nginx with OpenSSL 3.5 (ML-KEM), so the chart's PQC ssl_ecdh_curve defaults work.
-FROM registry.access.redhat.com/ubi9/nginx-126:9.9-1797377069
+FROM registry.access.redhat.com/ubi9/nginx-126:9.9-1797466336
 # The operator (and this repo's Helm chart) render nginx.conf with
 # `root /usr/share/nginx/html`, a directory owned by the nginx RPM. Serve the
 # build from there by adding files only: deleting or replacing RPM-installed
