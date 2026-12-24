@@ -1,5 +1,5 @@
 # UBI 9 minimal build image — node/npm plus awk/bash/tar is all the yarn build needs.
-FROM registry.access.redhat.com/ubi9/nodejs-22-minimal:9.9-1797942362 AS build-main
+FROM registry.access.redhat.com/ubi9/nodejs-22-minimal:9.9-1798034355 AS build-main
 USER root
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 WORKDIR /usr/src/app
